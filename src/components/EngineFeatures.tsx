@@ -18,7 +18,7 @@ import {
   GitPullRequest,
 } from "lucide-react";
 import { SpotlightCard } from "./SpotlightCard";
-import { MOTION_TRANSITION, FADE_UP_VARIANTS } from "@/lib/motion";
+import { MOTION_TRANSITION, POP_IN_VARIANTS, POP_IN_STAGGER_CONTAINER } from "@/lib/motion";
 
 export const EngineFeatures: React.FC = () => {
   const [activeTab, setActiveTab] = useState<number>(0);
@@ -49,52 +49,58 @@ export const EngineFeatures: React.FC = () => {
       description:
         "Game servers are notorious for unmapped heap leaks. The OmniHost Governor monitors dirty page thresholds. For Java engines (Minecraft), it schedules concurrent G1GC/ZGC cycles. For UE5 dedicated servers (Palworld), it triggers atomic unmapped asset sweeps without dropping connected sockets.",
       points: [
-        "Automated unmapped asset compaction during low-activity intervals",
-        "Hardware core pinning (NUMA-aware thread affinity assignment)",
-        "Hard cgroups v2 memory limits with proactive swap-less deflation",
-        "Real-time TPS jitter detection and CPU priority boosting",
+        "Dynamic dirty page sweeps prevent multi-hour memory bloat crashes",
+        "Cgroups v2 memory.max boundaries prevent OS Kernel OOM Panics",
+        "CPU core affinity pinning for game tick threads",
+        "Configurable soft and hard thermal throttling thresholds",
       ],
-      telemetry: "RECLAIMED HEAP: 4,820MB // JITTER: <0.2ms // NUMA NODE: PINNED",
+      telemetry: "HEAP PURGE: AUTO // CGROUPS_V2: ENFORCED // CORE_AFFINITY: PINNED",
     },
     {
       index: "03",
-      title: "Atomic ZFS State Snapshots & S3 Sync",
-      subtitle: "Zero-Loss Rollbacks in Under 300ms",
+      title: "Atomic ZFS Snapshots & Instant Rollbacks",
+      subtitle: "Zero-Downtime Hot Backups with Copy-on-Write",
       icon: HardDrive,
-      badge: "STORAGE",
+      badge: "DATA INTEGRITY",
       description:
-        "Never fear corrupted save chunks or griefed worlds again. OmniHost takes differential copy-on-write snapshots using local ZFS pools or sparse overlay filesystems. Snapshots take under 300ms, cause zero player lag spikes, and stream asynchronously to any S3-compatible cloud bucket.",
+        "Corrupted world save files and accidental griefing are historical problems. OmniHost leverages Copy-on-Write ZFS block storage underneath container volumes. Hot snapshots are created atomically in under 2 seconds without freezing game ticks.",
       points: [
-        "Copy-On-Write delta tracking means 100GB saves snapshot in 18MB increments",
-        "Zero-lock world state freezing—players never experience autosave hitching",
-        "Instant one-click rollback to any historical tick",
-        "Automated offsite encryption via AES-256 before S3 transmission",
+        "Sub-2-second atomic snapshot creation without game tick pausing",
+        "Zero redundant disk storage via block-level deduplication",
+        "One-click point-in-time state rollbacks from the CLI",
+        "Automated continuous replication to encrypted remote S3 cold targets",
       ],
-      telemetry: "SNAPSHOT TIME: 0.18s // DELTA SIZE: 14.2MB // RECOVERY RTO: INSTANT",
+      telemetry: "STORAGE_DRIVER: ZFS-CoW // SNAPSHOT_RTT: 1.2s // ENCRYPTION: AES-256-GCM",
     },
     {
       index: "04",
-      title: "Automated Modpack & Workshop Indexer",
-      subtitle: "Multi-Source Dependency Resolver with Conflict Detection",
-      icon: Layers,
-      badge: "MODDING",
+      title: "Cgroups v2 Sandboxing & Bare-Metal Speed",
+      subtitle: "Zero Virtualization Penalty, Raw System Calls",
+      icon: ShieldCheck,
+      badge: "ARCHITECTURE",
       description:
-        "Direct integration with CurseForge, Modrinth, and Steam Workshop APIs. OmniHost computes SHA-256 dependency trees, flags version incompatibilities before launch, and stages mod updates alongside automated save snapshots.",
+        "Unlike heavy virtual machines or bloated cloud hypervisors, OmniHost launches processes directly on the host kernel inside lightweight cgroups v2 resource namespaces. Your game engine gets 100% direct access to the CPU L3 cache and NVMe bus.",
       points: [
-        "Deep dependency tree indexing across Forge, Fabric, NeoForge, and BepInEx",
-        "Automated client-side modpack export (.mrpack / .zip)",
-        "Zero-downtime hot reloading for supported plugin frameworks",
-        "Automated crash dump stack trace analyzer with remediation hints",
+        "100% bare-metal CPU throughput with zero virtualization layer penalty",
+        "Strict per-game memory, IOPS, and network bandwidth quotas",
+        "Kernel security seccomp profiles prevent malicious mod execution",
+        "Native NUMA node awareness for multi-socket AMD EPYC & Intel Xeon rigs",
       ],
-      telemetry: "HASH VERIFIED: 128 MODS // CONFLICTS: 0 // COMPATIBILITY: 100%",
+      telemetry: "SANDBOX: CGROUPS_V2 // HYPERVISOR_OVERHEAD: 0.00% // NUMA: AWARE",
     },
   ];
 
   return (
     <section id="features" className="py-24 px-4 sm:px-6 lg:px-8 border-b border-[#222227] bg-[#09090b] tech-grid-bg">
-      <div className="max-w-7xl mx-auto">
+      <motion.div
+        variants={POP_IN_STAGGER_CONTAINER}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="max-w-7xl mx-auto"
+      >
         {/* Section Header */}
-        <div className="mb-16">
+        <motion.div variants={POP_IN_VARIANTS} className="mb-16">
           <div className="flex items-center gap-2 text-xs font-mono text-accent mb-2">
             <span className="w-1.5 h-1.5 bg-accent" />
             <span>CORE ARCHITECTURE</span>
@@ -106,10 +112,10 @@ export const EngineFeatures: React.FC = () => {
           <p className="text-[#8a8a93] font-sans text-sm sm:text-base mt-2 max-w-2xl">
             Built from scratch in Rust and eBPF to deliver the absolute minimum latency and maximum stability for dedicated multiplayer games.
           </p>
-        </div>
+        </motion.div>
 
         {/* Interactive Feature Architecture Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <motion.div variants={POP_IN_VARIANTS} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left: Feature Selector Tabs */}
           <div className="lg:col-span-5 flex flex-col gap-3 font-mono">
             {features.map((feat, idx) => {
@@ -201,8 +207,8 @@ export const EngineFeatures: React.FC = () => {
               </div>
             </SpotlightCard>
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 };

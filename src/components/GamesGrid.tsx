@@ -21,7 +21,7 @@ import { GameItem } from "@/types";
 import { SpotlightCard } from "./SpotlightCard";
 import { DynamicGameVisual } from "./DynamicGameVisual";
 import { GameDeployModal } from "./GameDeployModal";
-import { MOTION_TRANSITION, FADE_UP_VARIANTS } from "@/lib/motion";
+import { MOTION_TRANSITION, POP_IN_VARIANTS, POP_IN_STAGGER_CONTAINER } from "@/lib/motion";
 import { useCursor } from "@/context/CursorContext";
 
 interface GamesGridProps {
@@ -55,8 +55,14 @@ export const GamesGrid: React.FC<GamesGridProps> = ({ onCopySnippet }) => {
     <section id="showcase" className="py-24 px-4 sm:px-6 lg:px-8 border-b border-[#222227] bg-[#09090b] relative">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div>
+        <motion.div
+          variants={POP_IN_STAGGER_CONTAINER}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6"
+        >
+          <motion.div variants={POP_IN_VARIANTS}>
             <div className="flex items-center gap-2 text-xs font-mono text-accent mb-2">
               <span className="w-1.5 h-1.5 bg-accent" />
               <span>DAEMON PRE-SETS & TEMPLATES</span>
@@ -68,10 +74,10 @@ export const GamesGrid: React.FC<GamesGridProps> = ({ onCopySnippet }) => {
             <p className="text-[#8a8a93] font-sans text-sm sm:text-base mt-2 max-w-2xl">
               Zero-overhead process wrappers, eBPF packet filters, and automated garbage collection governors fine-tuned for the most demanding game engines.
             </p>
-          </div>
+          </motion.div>
 
           {/* Steam-Style Category Filter & Scroll Arrows */}
-          <div className="flex items-center gap-3 self-start md:self-end">
+          <motion.div variants={POP_IN_VARIANTS} className="flex items-center gap-3 self-start md:self-end">
             <div className="flex bg-[#141417] border border-[#222227] p-1 rounded-[2px] font-mono text-xs overflow-x-auto">
               {categories.map((cat) => (
                 <button
@@ -108,11 +114,15 @@ export const GamesGrid: React.FC<GamesGridProps> = ({ onCopySnippet }) => {
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Horizontal Steam-Inspired Game Cards Container (Native vertical scroll preserved) */}
-        <div
+        <motion.div
+          variants={POP_IN_STAGGER_CONTAINER}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
           ref={scrollContainerRef}
           className="flex gap-6 overflow-x-auto pb-6 pt-2 snap-none horizontal-no-scrollbar"
         >
@@ -120,8 +130,9 @@ export const GamesGrid: React.FC<GamesGridProps> = ({ onCopySnippet }) => {
             const isHovered = hoveredGameId === game.id;
 
             return (
-              <div
+              <motion.div
                 key={game.id}
+                variants={POP_IN_VARIANTS}
                 className="min-w-[320px] sm:min-w-[380px] max-w-[400px] shrink-0"
                 onMouseEnter={() => {
                   setHoveredGameId(game.id);
@@ -245,10 +256,10 @@ export const GamesGrid: React.FC<GamesGridProps> = ({ onCopySnippet }) => {
                     </div>
                   </div>
                 </SpotlightCard>
-              </div>
+              </motion.div>
             );
           })}
-        </div>
+        </motion.div>
 
         {/* Deploy Config Modal */}
         <AnimatePresence>

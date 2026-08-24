@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { CONTRIBUTORS_DATA, GITHUB_REPO_URL, TOTAL_COMMITS } from "@/lib/constants";
 import { SpotlightCard } from "./SpotlightCard";
-import { MOTION_TRANSITION, FADE_UP_VARIANTS } from "@/lib/motion";
+import { MOTION_TRANSITION, POP_IN_VARIANTS, POP_IN_STAGGER_CONTAINER } from "@/lib/motion";
 import { useCursor } from "@/context/CursorContext";
 
 interface ContributorsProps {
@@ -28,9 +28,15 @@ export const Contributors: React.FC<ContributorsProps> = ({ onCopySnippet }) => 
 
   return (
     <section id="contributors" className="py-24 px-4 sm:px-6 lg:px-8 border-b border-[#222227] bg-[#09090b] relative">
-      <div className="max-w-7xl mx-auto">
+      <motion.div
+        variants={POP_IN_STAGGER_CONTAINER}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="max-w-7xl mx-auto"
+      >
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <motion.div variants={POP_IN_VARIANTS} className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-accent mb-2">
               <span className="w-1.5 h-1.5 bg-accent" />
@@ -55,16 +61,16 @@ export const Contributors: React.FC<ContributorsProps> = ({ onCopySnippet }) => 
               <span>APACHE 2.0 / MIT</span>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Structural Contributors Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 font-mono">
+        <motion.div variants={POP_IN_STAGGER_CONTAINER} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 font-mono">
           {CONTRIBUTORS_DATA.map((contributor) => (
-            <SpotlightCard
-              key={contributor.id}
-              showReticles
-              className="hover-pop-card p-6 border-[#222227] bg-[#141417] flex flex-col justify-between"
-            >
+            <motion.div key={contributor.id} variants={POP_IN_VARIANTS}>
+              <SpotlightCard
+                showReticles
+                className="hover-pop-card p-6 border-[#222227] bg-[#141417] flex flex-col justify-between h-full"
+              >
               <div>
                 {/* Header with Avatar & GitHub badge */}
                 <div className="flex items-start justify-between mb-4">
@@ -129,66 +135,69 @@ export const Contributors: React.FC<ContributorsProps> = ({ onCopySnippet }) => 
                 <span className="text-[10px] text-accent font-semibold">{contributor.nodeLocation}</span>
               </div>
             </SpotlightCard>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         {/* Join the Core Engine Banner / RFC Terminal */}
-        <SpotlightCard showReticles className="p-8 border-[#222227] bg-[#141417]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7">
-              <span className="text-xs font-mono text-accent font-bold uppercase block mb-1">
-                ENGINE ARCHITECTS WANTED
-              </span>
-              <h3 className="font-mono font-black text-2xl text-foreground uppercase tracking-tight">
-                Contribute to the Daemon Subsystems
-              </h3>
-              <p className="text-[#8a8a93] font-sans text-sm mt-2 leading-relaxed">
-                Whether you specialize in eBPF socket filtering, memory compaction algorithms, or reverse-engineering dedicated game protocols, we welcome PRs and RFC proposals.
-              </p>
-              <div className="mt-5 flex flex-wrap items-center gap-3 font-mono text-xs">
-                <a
-                  href={`${GITHUB_REPO_URL}/blob/main/CONTRIBUTING.md`}
-                  target="_blank"
-                  rel="noreferrer"
-                  {...cursorProps()}
-                  className="hover-pop-btn bg-accent text-[#09090b] font-bold px-4 py-2 rounded-[2px] flex items-center gap-2 shadow-[2px_2px_0px_#f4f4f7]"
-                >
-                  <Code2 className="w-4 h-4" />
-                  READ CONTRIBUTING.MD
-                </a>
-                <a
-                  href={`${GITHUB_REPO_URL}/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22`}
-                  target="_blank"
-                  rel="noreferrer"
-                  {...cursorProps()}
-                  className="hover-pop-btn bg-[#09090b] text-foreground border border-[#222227] hover:border-accent px-4 py-2 rounded-[2px] flex items-center gap-2"
-                >
-                  <GitBranch className="w-4 h-4 text-accent" />
-                  GOOD FIRST ISSUES
-                </a>
-              </div>
-            </div>
-
-            {/* Quick Build Terminal Snippet */}
-            <div className="lg:col-span-5 bg-[#09090b] p-4 rounded-[2px] border border-[#222227] font-mono text-xs">
-              <div className="flex items-center justify-between text-foreground-muted mb-2 text-[10px]">
-                <span className="flex items-center gap-1.5">
-                  <Terminal className="w-3 h-3 text-accent" /> LOCAL BUILD WORKFLOW
+        <motion.div variants={POP_IN_VARIANTS}>
+          <SpotlightCard showReticles className="p-8 border-[#222227] bg-[#141417]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7">
+                <span className="text-xs font-mono text-accent font-bold uppercase block mb-1">
+                  ENGINE ARCHITECTS WANTED
                 </span>
-                <button
-                  onClick={() => onCopySnippet(cloneCmd, "Git Clone Command")}
-                  className="text-accent hover:underline"
-                >
-                  COPY
-                </button>
+                <h3 className="font-mono font-black text-2xl text-foreground uppercase tracking-tight">
+                  Contribute to the Daemon Subsystems
+                </h3>
+                <p className="text-[#8a8a93] font-sans text-sm mt-2 leading-relaxed">
+                  Whether you specialize in eBPF socket filtering, memory compaction algorithms, or reverse-engineering dedicated game protocols, we welcome PRs and RFC proposals.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-3 font-mono text-xs">
+                  <a
+                    href={`${GITHUB_REPO_URL}/blob/main/CONTRIBUTING.md`}
+                    target="_blank"
+                    rel="noreferrer"
+                    {...cursorProps()}
+                    className="hover-pop-btn bg-accent text-[#09090b] font-bold px-4 py-2 rounded-[2px] flex items-center gap-2 shadow-[2px_2px_0px_#f4f4f7]"
+                  >
+                    <Code2 className="w-4 h-4" />
+                    READ CONTRIBUTING.MD
+                  </a>
+                  <a
+                    href={`${GITHUB_REPO_URL}/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22`}
+                    target="_blank"
+                    rel="noreferrer"
+                    {...cursorProps()}
+                    className="hover-pop-btn bg-[#09090b] text-foreground border border-[#222227] hover:border-accent px-4 py-2 rounded-[2px] flex items-center gap-2"
+                  >
+                    <GitBranch className="w-4 h-4 text-accent" />
+                    GOOD FIRST ISSUES
+                  </a>
+                </div>
               </div>
-              <pre className="text-[11px] text-[#e4e4e7] leading-relaxed select-all overflow-x-auto">
-                <code>{cloneCmd}</code>
-              </pre>
+
+              {/* Quick Build Terminal Snippet */}
+              <div className="lg:col-span-5 bg-[#09090b] p-4 rounded-[2px] border border-[#222227] font-mono text-xs">
+                <div className="flex items-center justify-between text-foreground-muted mb-2 text-[10px]">
+                  <span className="flex items-center gap-1.5">
+                    <Terminal className="w-3 h-3 text-accent" /> LOCAL BUILD WORKFLOW
+                  </span>
+                  <button
+                    onClick={() => onCopySnippet(cloneCmd, "Git Clone Command")}
+                    className="text-accent hover:underline"
+                  >
+                    COPY
+                  </button>
+                </div>
+                <pre className="text-[11px] text-[#e4e4e7] leading-relaxed select-all overflow-x-auto">
+                  <code>{cloneCmd}</code>
+                </pre>
+              </div>
             </div>
-          </div>
-        </SpotlightCard>
-      </div>
+          </SpotlightCard>
+        </motion.div>
+      </motion.div>
     </section>
   );
 };

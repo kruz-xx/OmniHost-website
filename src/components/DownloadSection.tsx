@@ -18,7 +18,7 @@ import {
 import { DOWNLOAD_OPTIONS, CURRENT_VERSION } from "@/lib/constants";
 import { DownloadOption } from "@/types";
 import { SpotlightCard } from "./SpotlightCard";
-import { MOTION_TRANSITION } from "@/lib/motion";
+import { MOTION_TRANSITION, POP_IN_VARIANTS, POP_IN_STAGGER_CONTAINER } from "@/lib/motion";
 import { useCursor } from "@/context/CursorContext";
 
 interface DownloadSectionProps {
@@ -45,9 +45,15 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
 
   return (
     <section id="downloads" className="py-24 px-4 sm:px-6 lg:px-8 border-b border-[#222227] bg-[#09090b] tech-grid-bg relative">
-      <div className="max-w-7xl mx-auto">
+      <motion.div
+        variants={POP_IN_STAGGER_CONTAINER}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="max-w-7xl mx-auto"
+      >
         {/* Section Header */}
-        <div className="mb-16 text-center max-w-3xl mx-auto">
+        <motion.div variants={POP_IN_VARIANTS} className="mb-16 text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-accent mb-3 px-3 py-1 bg-[#141417] border border-[#222227] rounded-[2px] shadow-[2px_2px_0px_#bf5af2]">
             <span className="w-1.5 h-1.5 bg-accent" />
             <span>DISTRIBUTION MATRIX</span>
@@ -59,10 +65,10 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
           <p className="text-[#8a8a93] font-sans text-base sm:text-lg mt-3">
             Cross-platform desktop controller and headless daemon. Download verified cryptographic release binaries or install via your system package manager.
           </p>
-        </div>
+        </motion.div>
 
         {/* OS Switcher Tabs */}
-        <div className="flex justify-center mb-10">
+        <motion.div variants={POP_IN_VARIANTS} className="flex justify-center mb-10">
           <div className="inline-flex p-1.5 bg-[#141417] border border-[#222227] rounded-[4px] font-mono text-xs gap-1.5">
             {(["Windows", "Linux", "macOS", "Docker"] as const).map((osKey) => {
               const isSelected = selectedOs === osKey;
@@ -82,10 +88,10 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
         {/* Main Download Card */}
-        <div className="max-w-4xl mx-auto">
+        <motion.div variants={POP_IN_VARIANTS} className="max-w-4xl mx-auto">
           <SpotlightCard showReticles className="p-8 sm:p-10 border-[#222227] bg-[#141417]">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               {/* Left Column: Direct Download Details */}
@@ -194,8 +200,8 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
               </div>
             </div>
           </SpotlightCard>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 };

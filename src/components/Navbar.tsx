@@ -65,29 +65,31 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Top Telemetry Header Bar */}
       <div className="bg-[#09090b] border-b border-[#222227] text-xs font-mono py-1 px-4 text-[#8a8a93] overflow-hidden select-none">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-4 text-[11px] tracking-wider">
-            <span className="flex items-center gap-1.5 text-foreground">
+          <div className="flex items-center gap-3 sm:gap-4 text-[11px] tracking-wider">
+            <span className="flex items-center gap-1.5 text-emerald-400 font-bold">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              DAEMON FABRIC: ONLINE
+              NODES: 14/14 OPERATIONAL
             </span>
             <span className="hidden sm:inline-block text-[#222227]">|</span>
-            <span className="hidden sm:inline-block">NODE: US-EAST-01</span>
+            <span className="hidden sm:inline-block text-foreground/80">
+              PING: {latency}ms
+            </span>
             <span className="hidden md:inline-block text-[#222227]">|</span>
             <span className="hidden md:inline-block text-accent font-semibold">
-              REL: {CURRENT_VERSION}
+              REGION: US-EAST (DC-01)
             </span>
             <span className="hidden lg:inline-block text-[#222227]">|</span>
-            <span className="hidden lg:inline-block text-foreground/80">
-              RTT: {latency}ms
+            <span className="hidden lg:inline-block text-emerald-400">
+              eBPF FILTER: ACTIVE
             </span>
           </div>
 
           <div className="flex items-center gap-3 text-[11px]">
             <span className="hidden sm:inline text-foreground-muted">
-              ARCH: eBPF + Cgroups v2
+              KERNEL: LINUX-6.8-RT
             </span>
             <a
               href={`${GITHUB_REPO_URL}/releases`}
@@ -95,7 +97,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               rel="noreferrer"
               className="text-accent hover:underline flex items-center gap-1"
             >
-              RELEASE NOTES
+              REL: v{CURRENT_VERSION}
               <ExternalLink className="w-2.5 h-2.5" />
             </a>
           </div>
