@@ -14,7 +14,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { SpotlightCard } from "./SpotlightCard";
-import { MOTION_TRANSITION, POP_IN_VARIANTS, POP_IN_STAGGER_CONTAINER } from "@/lib/motion";
+import { MOTION_TRANSITION } from "@/lib/motion";
 
 export const TelemetryHud: React.FC = () => {
   const [selectedNode, setSelectedNode] = useState<string>("ebpf");
@@ -59,15 +59,9 @@ export const TelemetryHud: React.FC = () => {
 
   return (
     <section id="architecture" className="py-24 px-4 sm:px-6 lg:px-8 border-b border-[#222227] bg-[#09090b] relative">
-      <motion.div
-        variants={POP_IN_STAGGER_CONTAINER}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="max-w-7xl mx-auto"
-      >
+      <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <motion.div variants={POP_IN_VARIANTS} className="mb-16">
+        <div className="mb-16">
           <div className="flex items-center gap-2 text-xs font-mono text-accent mb-2">
             <span className="w-1.5 h-1.5 bg-accent" />
             <span>TOPOLOGY & BENCHMARKS</span>
@@ -79,10 +73,10 @@ export const TelemetryHud: React.FC = () => {
           <p className="text-[#8a8a93] font-sans text-sm sm:text-base mt-2 max-w-2xl">
             How OmniHost bypasses legacy hypervisor layers to deliver raw bare-metal execution and deterministic tick rates.
           </p>
-        </motion.div>
+        </div>
 
         {/* Interactive Pipeline Flow */}
-        <motion.div variants={POP_IN_STAGGER_CONTAINER} className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-16 font-mono">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-16 font-mono">
           {nodes.map((node, i) => {
             const isSelected = selectedNode === node.id;
             return (
@@ -112,55 +106,53 @@ export const TelemetryHud: React.FC = () => {
               </button>
             );
           })}
-        </motion.div>
+        </div>
 
         {/* Benchmark Matrix vs Legacy Panels */}
-        <motion.div variants={POP_IN_VARIANTS}>
-          <SpotlightCard showReticles className="p-8 border-[#222227] bg-[#141417]">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-[#222227] gap-4">
-              <div>
-                <span className="text-xs font-mono text-accent font-bold">HARDWARE EFFICIENCY MATRIX</span>
-                <h3 className="font-mono font-black text-2xl text-foreground mt-1 uppercase tracking-tight">
-                  Bare-Metal Benchmarks vs Legacy Panels
-                </h3>
-              </div>
-              <span className="font-mono text-xs text-foreground-muted px-3 py-1 bg-[#09090b] border border-[#222227] rounded-[2px]">
-                TEST_RUN: AMD EPYC 9654 // 64-PLAYER STRESS TEST
-              </span>
+        <SpotlightCard showReticles className="p-8 border-[#222227] bg-[#141417]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-[#222227] gap-4">
+            <div>
+              <span className="text-xs font-mono text-accent font-bold">HARDWARE EFFICIENCY MATRIX</span>
+              <h3 className="font-mono font-black text-2xl text-foreground mt-1 uppercase tracking-tight">
+                Bare-Metal Benchmarks vs Legacy Panels
+              </h3>
             </div>
+            <span className="font-mono text-xs text-foreground-muted px-3 py-1 bg-[#09090b] border border-[#222227] rounded-[2px]">
+              TEST_RUN: AMD EPYC 9654 // 64-PLAYER STRESS TEST
+            </span>
+          </div>
 
-            <div className="overflow-x-auto mt-6">
-              <table className="w-full text-left font-mono text-xs">
-                <thead>
-                  <tr className="border-b border-[#222227] text-foreground-muted text-[11px]">
-                    <th className="py-3 px-4">METRIC / WORKLOAD</th>
-                    <th className="py-3 px-4 text-accent font-bold">OMNIHOST ENGINE</th>
-                    <th className="py-3 px-4">PTERODACTYL (DOCKER)</th>
-                    <th className="py-3 px-4">AMP / GSM PANEL</th>
-                    <th className="py-3 px-4 text-emerald-400">ENGINE ADVANTAGE</th>
+          <div className="overflow-x-auto mt-6">
+            <table className="w-full text-left font-mono text-xs">
+              <thead>
+                <tr className="border-b border-[#222227] text-foreground-muted text-[11px]">
+                  <th className="py-3 px-4">METRIC / WORKLOAD</th>
+                  <th className="py-3 px-4 text-accent font-bold">OMNIHOST ENGINE</th>
+                  <th className="py-3 px-4">PTERODACTYL (DOCKER)</th>
+                  <th className="py-3 px-4">AMP / GSM PANEL</th>
+                  <th className="py-3 px-4 text-emerald-400">ENGINE ADVANTAGE</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#222227]">
+                {benchmarks.map((b, idx) => (
+                  <tr key={idx} className="hover:bg-[#18181f] transition-colors">
+                    <td className="py-3.5 px-4 font-semibold text-foreground">{b.label}</td>
+                    <td className="py-3.5 px-4 text-accent font-black text-sm bg-accent/5">
+                      {b.omni}
+                    </td>
+                    <td className="py-3.5 px-4 text-foreground-muted">{b.pterodactyl}</td>
+                    <td className="py-3.5 px-4 text-foreground-muted">{b.amp}</td>
+                    <td className="py-3.5 px-4 text-emerald-400 font-bold flex items-center gap-1.5">
+                      <Zap className="w-3 h-3 text-emerald-400" />
+                      {b.win}
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-[#222227]">
-                  {benchmarks.map((b, idx) => (
-                    <tr key={idx} className="hover:bg-[#18181f] transition-colors">
-                      <td className="py-3.5 px-4 font-semibold text-foreground">{b.label}</td>
-                      <td className="py-3.5 px-4 text-accent font-black text-sm bg-accent/5">
-                        {b.omni}
-                      </td>
-                      <td className="py-3.5 px-4 text-foreground-muted">{b.pterodactyl}</td>
-                      <td className="py-3.5 px-4 text-foreground-muted">{b.amp}</td>
-                      <td className="py-3.5 px-4 text-emerald-400 font-bold flex items-center gap-1.5">
-                        <Zap className="w-3 h-3 text-emerald-400" />
-                        {b.win}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </SpotlightCard>
-        </motion.div>
-      </motion.div>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </SpotlightCard>
+      </div>
     </section>
   );
 };

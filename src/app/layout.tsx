@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { CursorProvider } from "@/context/CursorContext";
 import { CustomCursor } from "@/components/CustomCursor";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 import "./globals.css";
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#09090b",
+  themeColor: "#060608",
 };
 
 export const metadata: Metadata = {
@@ -40,10 +42,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark scroll-smooth">
-      <body className="bg-background text-foreground antialiased selection:bg-accent selection:text-background min-h-screen">
+      <body className="bg-[#060608] text-[#f4f4f7] antialiased selection:bg-[#bf5af2] selection:text-[#060608] min-h-screen flex flex-col justify-between">
         <CursorProvider>
           <CustomCursor />
-          {children}
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
         </CursorProvider>
       </body>
     </html>

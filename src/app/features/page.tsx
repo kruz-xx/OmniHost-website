@@ -1,0 +1,45 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowLeft, Zap, Cpu, Layers, ShieldCheck } from "lucide-react";
+import { EngineFeatures } from "@/components/EngineFeatures";
+import { useCursor } from "@/context/CursorContext";
+
+export default function FeaturesPage() {
+  const { cursorProps } = useCursor();
+
+  return (
+    <div className="min-h-screen bg-[#060608] text-[#f4f4f7] selection:bg-[#bf5af2] selection:text-[#060608]">
+      {/* Page Header Banner */}
+      <div className="border-b border-[#22222a] bg-[#09090d] py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div className="absolute inset-0 tech-grid-dense opacity-20 pointer-events-none" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="flex items-center gap-2 font-mono text-xs text-[#bf5af2] mb-3">
+            <Link href="/" {...cursorProps()} className="hover:underline flex items-center gap-1 text-foreground-muted hover:text-foreground">
+              <ArrowLeft className="w-3 h-3" /> HOME
+            </Link>
+            <span className="text-[#62626b]">/</span>
+            <span>ENGINE_CAPABILITIES</span>
+          </div>
+          <h1 className="font-mono font-black text-3xl sm:text-5xl text-foreground uppercase tracking-tight">
+            Bare-Metal Architecture & Features
+          </h1>
+          <p className="text-[#8a8a93] font-sans text-sm sm:text-base mt-2 max-w-3xl leading-relaxed">
+            Inspect the telemetry layers, dynamic memory governors, atomic ZFS state rollbacks, and zero-configuration mesh routing driving OmniHost.
+          </p>
+        </div>
+      </div>
+
+      {/* Main Features Deep Dive Component */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
+        <EngineFeatures />
+      </motion.div>
+    </div>
+  );
+}

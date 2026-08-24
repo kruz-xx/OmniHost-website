@@ -1,31 +1,43 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { Server, Github, ExternalLink, ShieldCheck, Heart, Radio } from "lucide-react";
 import { GITHUB_REPO_URL, CURRENT_VERSION } from "@/lib/constants";
 import { useCursor } from "@/context/CursorContext";
 
 interface FooterProps {
-  onCopyGithub: () => void;
+  onCopyGithub?: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onCopyGithub }) => {
   const { cursorProps } = useCursor();
+  const [copied, setCopied] = React.useState(false);
+
+  const handleCopy = () => {
+    if (onCopyGithub) {
+      onCopyGithub();
+    } else {
+      navigator.clipboard.writeText(GITHUB_REPO_URL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    }
+  };
 
   return (
-    <footer className="bg-[#09090b] border-t border-[#222227] font-mono text-xs text-foreground-muted select-none">
+    <footer className="bg-[#060608] border-t border-[#22222a] font-mono text-xs text-foreground-muted select-none">
       {/* System Telemetry Marquee Banner */}
-      <div className="border-b border-[#222227] py-2 px-4 bg-[#0d0d10] overflow-hidden">
+      <div className="border-b border-[#22222a] py-2 px-4 bg-[#09090d] overflow-hidden">
         <div className="max-w-7xl mx-auto flex items-center justify-between text-[11px] tracking-wider">
           <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5 text-emerald-400 font-bold">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="flex items-center gap-1.5 text-[#00ff9d] font-bold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00ff9d] animate-pulse" />
               ALL DAEMON NODES OPERATIONAL
             </span>
-            <span className="text-[#222227]">|</span>
+            <span className="text-[#22222a]">|</span>
             <span className="hidden sm:inline">GLOBAL MEAN PACKET LOSS: 0.002%</span>
-            <span className="text-[#222227] hidden md:inline">|</span>
-            <span className="hidden md:inline text-accent">ZERO-CONFIG MESH ACTIVE</span>
+            <span className="text-[#22222a] hidden md:inline">|</span>
+            <span className="hidden md:inline text-[#bf5af2]">ZERO-CONFIG MESH ACTIVE</span>
           </div>
           <div className="text-[10px] text-[#62626b]">
             BUILD_ID: 2026.08.24-RUST-eBPF-v2
@@ -38,11 +50,11 @@ export const Footer: React.FC<FooterProps> = ({ onCopyGithub }) => {
           {/* Brand Info */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-[#141417] border border-[#222227] flex items-center justify-center rounded-[2px] shadow-[2px_2px_0px_#bf5af2]">
-                <Server className="w-4 h-4 text-accent" />
+              <div className="w-8 h-8 bg-[#111115] border border-[#22222a] flex items-center justify-center rounded-[2px] shadow-[2px_2px_0px_#bf5af2]">
+                <Server className="w-4 h-4 text-[#bf5af2]" />
               </div>
               <span className="font-black text-base tracking-widest text-[#f4f4f7]">
-                OMNI<span className="text-accent">HOST</span>
+                OMNI<span className="text-[#bf5af2]">HOST</span>
               </span>
             </div>
             <p className="text-xs text-[#8a8a93] font-sans max-w-sm leading-relaxed">
@@ -54,17 +66,17 @@ export const Footer: React.FC<FooterProps> = ({ onCopyGithub }) => {
                 target="_blank"
                 rel="noreferrer"
                 {...cursorProps()}
-                className="hover-pop-btn px-3 py-1.5 bg-[#141417] border border-[#222227] hover:border-accent text-foreground rounded-[2px] flex items-center gap-2"
+                className="hover-pop-btn px-3 py-1.5 bg-[#111115] border border-[#22222a] hover:border-[#bf5af2] text-foreground rounded-[2px] flex items-center gap-2"
               >
-                <Github className="w-3.5 h-3.5 text-accent" />
+                <Github className="w-3.5 h-3.5 text-[#bf5af2]" />
                 <span>GITHUB REPO</span>
               </a>
               <button
-                onClick={onCopyGithub}
+                onClick={handleCopy}
                 {...cursorProps()}
-                className="hover-pop-btn px-3 py-1.5 bg-[#141417] border border-[#222227] hover:border-accent text-foreground-muted hover:text-foreground rounded-[2px]"
+                className="hover-pop-btn px-3 py-1.5 bg-[#111115] border border-[#22222a] hover:border-[#00ff9d] text-foreground-muted hover:text-foreground rounded-[2px]"
               >
-                COPY URL
+                {copied ? "COPIED" : "COPY URL"}
               </button>
             </div>
           </div>
@@ -76,24 +88,24 @@ export const Footer: React.FC<FooterProps> = ({ onCopyGithub }) => {
             </div>
             <ul className="space-y-2 text-xs">
               <li>
-                <a href="#showcase" className="hover:text-accent transition-colors">
+                <Link href="/showcase" {...cursorProps()} className="hover:text-[#00ff9d] transition-colors">
                   Engine Showcase
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#features" className="hover:text-accent transition-colors">
+                <Link href="/features" {...cursorProps()} className="hover:text-[#00ff9d] transition-colors">
                   Core Architecture
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#architecture" className="hover:text-accent transition-colors">
+                <Link href="/architecture" {...cursorProps()} className="hover:text-[#00ff9d] transition-colors">
                   Topology & Flow
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#downloads" {...cursorProps()} className="hover:text-accent transition-colors">
+                <Link href="/downloads" {...cursorProps()} className="hover:text-[#00ff9d] transition-colors">
                   Download Binaries
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -105,9 +117,9 @@ export const Footer: React.FC<FooterProps> = ({ onCopyGithub }) => {
             </div>
             <ul className="space-y-2 text-xs">
               <li>
-                <a href="#contributors" className="hover:text-accent transition-colors">
+                <Link href="/contributors" {...cursorProps()} className="hover:text-[#00ff9d] transition-colors">
                   Core Maintainers
-                </a>
+                </Link>
               </li>
               <li>
                 <a
@@ -115,15 +127,15 @@ export const Footer: React.FC<FooterProps> = ({ onCopyGithub }) => {
                   target="_blank"
                   rel="noreferrer"
                   {...cursorProps()}
-                  className="hover:text-accent transition-colors"
+                  className="hover:text-[#00ff9d] transition-colors"
                 >
                   Contributing RFC
                 </a>
               </li>
               <li>
-                <a href="#faq" className="hover:text-accent transition-colors">
+                <Link href="/faq" {...cursorProps()} className="hover:text-[#00ff9d] transition-colors">
                   Knowledge Base
-                </a>
+                </Link>
               </li>
               <li>
                 <a
@@ -131,7 +143,7 @@ export const Footer: React.FC<FooterProps> = ({ onCopyGithub }) => {
                   target="_blank"
                   rel="noreferrer"
                   {...cursorProps()}
-                  className="hover:text-accent transition-colors"
+                  className="hover:text-[#00ff9d] transition-colors"
                 >
                   Issue Tracker
                 </a>

@@ -5,13 +5,16 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #09090b;
-  --surface-primary: #141417;
-  --surface-hover: #1a1a1f;
-  --border-system: #222227;
+  --bg-primary: #060608;
+  --surface-primary: #111115;
+  --surface-hover: #17171d;
+  --border-system: #22222a;
   --border-accent: #bf5af2;
   --accent-violet: #bf5af2;
+  --accent-green: #00ff9d;
+  --accent-cyan: #38bdf8;
   --accent-glow: rgba(191, 90, 242, 0.35);
+  --accent-green-glow: rgba(0, 255, 157, 0.35);
   --text-primary: #f4f4f7;
   --text-muted: #8a8a93;
 }
@@ -24,19 +27,19 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #09090b;
+  background-color: #060608;
   color: #f4f4f7;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   color-scheme: dark;
 }
 
 body {
-  background-color: #09090b;
+  background-color: #060608;
   color: #f4f4f7;
   overflow-x: hidden;
   min-height: 100vh;
   position: relative;
-  /* Guaranteed native vertical scroll */
+  /* Guaranteed 100% native unrestricted vertical scroll */
   scroll-snap-type: none !important;
 }
 
