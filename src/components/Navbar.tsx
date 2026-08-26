@@ -39,6 +39,11 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const hasCopied = externalHasCopied !== undefined ? externalHasCopied : internalCopied;
 
+  const handleHomeClick = () => {
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  };
+
   const handleCopy = () => {
     if (onCopyGithub) {
       onCopyGithub();
@@ -133,6 +138,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Logo & Brand Identity */}
           <Link
             href="/"
+            onClick={handleHomeClick}
             {...cursorProps()}
             className="flex items-center gap-3 group focus:outline-none"
           >
@@ -143,9 +149,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="flex flex-col">
               <span className="font-mono font-black text-base tracking-widest text-[#f4f4f7] flex items-center gap-1.5">
                 OMNI<span className="text-[#bf5af2]">HOST</span>
-                <span className="text-[9px] font-normal px-1 py-0.2 bg-[#111115] border border-[#22222a] text-[#00ff9d] rounded-[2px]">
-                  v{CURRENT_VERSION}
-                </span>
               </span>
             </div>
           </Link>
@@ -158,6 +161,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <Link
                   key={link.label}
                   href={link.href}
+                  onClick={link.href === "/" ? handleHomeClick : undefined}
                   {...cursorProps()}
                   className={`px-3 py-1.5 rounded-[2px] transition-all relative ${
                     isActive

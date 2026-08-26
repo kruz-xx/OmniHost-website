@@ -26,7 +26,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: #060608;
   color: #f4f4f7;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;

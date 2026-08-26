@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronLeft,
@@ -50,6 +50,63 @@ export const GamesGrid: React.FC<GamesGridProps> = ({ onCopySnippet }) => {
       behavior: "smooth",
     });
   };
+
+  useEffect(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+
+    let targetScroll = el.scrollLeft;
+    let isAnimating = false;
+    let animationFrameId: number;
+
+    const lerp = (start: number, end: number, factor: number) => {
+      return start + (end - start) * factor;
+    };
+
+    const updateScroll = () => {
+      // Calculate next scroll position with a smoothing factor
+      const nextScroll = lerp(el.scrollLeft, targetScroll, 0.08); // 0.08 gives a buttery smooth glide
+      
+      // Snap to target if very close to stop the loop
+      if (Math.abs(targetScroll - el.scrollLeft) < 0.5) {
+        el.scrollLeft = targetScroll;
+        isAnimating = false;
+        return;
+      }
+
+      el.scrollLeft = nextScroll;
+      animationFrameId = requestAnimationFrame(updateScroll);
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      
+      // Update target based on wheel delta (3.5x multiplier)
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      targetScroll = Math.max(0, Math.min(targetScroll + e.deltaY * 3.5, maxScroll));
+
+      if (!isAnimating) {
+        isAnimating = true;
+        animationFrameId = requestAnimationFrame(updateScroll);
+      }
+    };
+
+    // Keep target in sync if user manually scrolls using touch/scrollbar
+    const onScroll = () => {
+      if (!isAnimating) {
+        targetScroll = el.scrollLeft;
+      }
+    };
+
+    el.addEventListener("wheel", onWheel, { passive: false });
+    el.addEventListener("scroll", onScroll, { passive: true });
+    
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("scroll", onScroll);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+    };
+  }, []);
 
   return (
     <section id="showcase" className="py-24 px-4 sm:px-6 lg:px-8 border-b border-[#222227] bg-[#09090b] relative">

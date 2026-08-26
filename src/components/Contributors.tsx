@@ -41,7 +41,10 @@ export const Contributors: React.FC<ContributorsProps> = ({ onCopySnippet }) => 
               Engineered in the Open
             </h2>
             <p className="text-[#8a8a93] font-sans text-sm sm:text-base mt-2 max-w-2xl">
-              OmniHost is an open-source bare-metal engine maintained by distributed systems researchers, kernel hackers, and game infrastructure engineers.
+              OmniHost is an open-source bare-metal engine built and maintained by a passionate group of university students and hardcore gamers dedicated to perfecting game server performance.
+            </p>
+            <p className="text-accent font-mono text-xs mt-3 italic tracking-wider">
+              &ldquo;Built for gamers, by gamers.&rdquo;
             </p>
           </div>
 
@@ -58,75 +61,110 @@ export const Contributors: React.FC<ContributorsProps> = ({ onCopySnippet }) => 
         </div>
 
         {/* Structural Contributors Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 font-mono">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12 font-mono">
           {CONTRIBUTORS_DATA.map((contributor) => (
             <SpotlightCard
               key={contributor.id}
               showReticles
-              className="hover-pop-card p-6 border-[#222227] bg-[#141417] flex flex-col justify-between"
+              className="hover-pop-card border-[#222227] bg-[#141417] relative overflow-hidden"
             >
-              <div>
-                {/* Header with Avatar & GitHub badge */}
-                <div className="flex items-start justify-between mb-4">
-                  <div className="relative">
-                    <img
-                      src={contributor.avatar}
-                      alt={contributor.name}
-                      className="w-14 h-14 rounded-[2px] border border-[#222227] object-cover grayscale contrast-125 hover:grayscale-0 transition-all duration-300 shadow-[2px_2px_0px_#bf5af2]"
-                    />
-                    <span className="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-emerald-400 border border-[#09090b] rounded-full" />
+              {/* Left Edge Cyberpunk Caution Stripe */}
+              <div 
+                className="absolute top-0 bottom-0 bg-[repeating-linear-gradient(45deg,#bf5af2,#bf5af2_4px,#000_4px,#000_8px)] opacity-60" 
+                style={{ width: "4px", left: "4px" }}
+              />
+
+              <div className="py-6 pr-6 pl-8 flex flex-col justify-between h-full relative z-10">
+                <div>
+                  {/* ID Card Header Bar */}
+                  <div className="flex items-center justify-between border-b border-[#222227]/60 pb-2 mb-4 font-mono text-[9px] text-foreground-muted tracking-widest">
+                    <span className="flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#00ff9d] animate-pulse" />
+                      ACCESS_ACTIVE
+                    </span>
+                    <span>ID: 0004-{contributor.id.slice(0, 4).toUpperCase()}</span>
                   </div>
 
-                  <a
-                    href={`https://github.com/${contributor.github}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    {...cursorProps()}
-                    className="hover-pop-btn p-1.5 bg-[#09090b] border border-[#222227] hover:border-accent text-foreground-muted hover:text-foreground rounded-[2px]"
-                    title={`View @${contributor.github} on GitHub`}
-                  >
-                    <Github className="w-4 h-4" />
-                  </a>
+                  {/* Header with Name, GitHub button on the left, and Avatar on the right */}
+                  <div className="flex items-start justify-between gap-4 mb-4">
+                    {/* Left Group: GitHub button + Name & Handle */}
+                    <div className="flex items-start gap-3">
+                      <a
+                        href={`https://github.com/${contributor.github}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        {...cursorProps()}
+                        className="hover-pop-btn p-1.5 bg-[#09090b] border border-[#222227] hover:border-accent text-foreground-muted hover:text-foreground rounded-[2px] mt-0.5 shrink-0"
+                        title={`View @${contributor.github} on GitHub`}
+                      >
+                        <Github className="w-4 h-4" />
+                      </a>
+                      <div>
+                        <h3 className="font-mono font-bold text-base text-foreground leading-tight tracking-tight">
+                          {contributor.name}
+                        </h3>
+                        <a
+                          href={`https://github.com/${contributor.github}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          {...cursorProps()}
+                          className="text-xs text-accent hover:underline inline-block mt-0.5"
+                        >
+                          @{contributor.github}
+                        </a>
+                      </div>
+                    </div>
+
+                    {/* Right: Biometric Avatar */}
+                    <div className="relative shrink-0 flex flex-col items-center">
+                      <div className="relative">
+                        <img
+                          src={contributor.avatar}
+                          alt={contributor.name}
+                          className="w-16 h-16 rounded-[2px] border border-[#222227] object-cover grayscale contrast-125 hover:grayscale-0 transition-all duration-300 shadow-[2px_2px_0px_#bf5af2]"
+                        />
+                        <span className="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-emerald-400 border border-[#09090b] rounded-full" />
+                        {/* Biometric corner accents */}
+                        <span className="absolute top-0 left-0 w-1.5 h-1.5 border-t border-l border-[#00ff9d]" />
+                        <span className="absolute top-0 right-0 w-1.5 h-1.5 border-t border-r border-[#00ff9d]" />
+                        <span className="absolute bottom-0 left-0 w-1.5 h-1.5 border-b border-l border-[#00ff9d]" />
+                      </div>
+                      <span className="text-[8px] text-[#00ff9d] font-mono tracking-tighter mt-1 font-bold">BIO_SCAN: OK</span>
+                    </div>
+                  </div>
+
+                  <div className="mt-3 pt-3 border-t border-[#222227]">
+                    <span className="text-[10px] text-foreground-muted uppercase block">ROLE</span>
+                    <span className="text-xs font-semibold text-[#e4e4e7] block mt-0.5">
+                      {contributor.role}
+                    </span>
+                  </div>
+
+                  <div className="mt-2.5">
+                    <span className="text-[10px] text-foreground-muted uppercase block">SPECIALTY</span>
+                    <span className="text-xs text-[#8a8a93] font-sans block mt-0.5 leading-snug">
+                      {contributor.specialty}
+                    </span>
+                  </div>
                 </div>
 
-                {/* Name & Role */}
-                <div>
-                  <h3 className="font-mono font-bold text-base text-foreground leading-tight">
-                    {contributor.name}
-                  </h3>
-                  <a
-                    href={`https://github.com/${contributor.github}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    {...cursorProps()}
-                    className="text-xs text-accent hover:underline inline-block mt-0.5"
-                  >
-                    @{contributor.github}
-                  </a>
+                {/* Footer telemetry */}
+                <div className="mt-6 pt-3 border-t border-[#222227]">
+                  <div className="flex items-center justify-between text-[11px] text-foreground-muted">
+                    <span className="flex items-center gap-1">
+                      <GitCommit className="w-3 h-3 text-accent" />
+                      {contributor.commits} commits
+                    </span>
+                    <span className="text-[10px] text-accent font-semibold">{contributor.nodeLocation}</span>
+                  </div>
+                  {/* Simulated ID Card Barcode */}
+                  <div className="flex items-center gap-1.5 mt-3 pt-2 border-t border-[#222227]/40">
+                    <div className="font-sans text-[8px] text-[#62626b] font-light tracking-widest uppercase">
+                      ||||| | ||| |||| | ||| |
+                    </div>
+                    <span className="text-[8px] text-[#62626b] font-mono ml-auto">VERIFIED ACCESS</span>
+                  </div>
                 </div>
-
-                <div className="mt-3 pt-3 border-t border-[#222227]">
-                  <span className="text-[10px] text-foreground-muted uppercase block">ROLE</span>
-                  <span className="text-xs font-semibold text-[#e4e4e7] block mt-0.5">
-                    {contributor.role}
-                  </span>
-                </div>
-
-                <div className="mt-2.5">
-                  <span className="text-[10px] text-foreground-muted uppercase block">SPECIALTY</span>
-                  <span className="text-xs text-[#8a8a93] font-sans block mt-0.5 leading-snug">
-                    {contributor.specialty}
-                  </span>
-                </div>
-              </div>
-
-              {/* Footer telemetry */}
-              <div className="mt-6 pt-3 border-t border-[#222227] flex items-center justify-between text-[11px] text-foreground-muted">
-                <span className="flex items-center gap-1">
-                  <GitCommit className="w-3 h-3 text-accent" />
-                  {contributor.commits} commits
-                </span>
-                <span className="text-[10px] text-accent font-semibold">{contributor.nodeLocation}</span>
               </div>
             </SpotlightCard>
           ))}

@@ -3,6 +3,7 @@ import { CursorProvider } from "@/context/CursorContext";
 import { CustomCursor } from "@/components/CustomCursor";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -41,9 +42,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="dark">
+      <head>
+        {/* Disable browser scroll restoration before any paint */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(history.scrollRestoration)history.scrollRestoration='manual';window.scrollTo(0,0);`,
+          }}
+        />
+      </head>
       <body className="bg-[#060608] text-[#f4f4f7] antialiased selection:bg-[#bf5af2] selection:text-[#060608] min-h-screen flex flex-col justify-between">
         <CursorProvider>
+          <ScrollToTop />
           <CustomCursor />
           <Navbar />
           <main className="flex-1">{children}</main>

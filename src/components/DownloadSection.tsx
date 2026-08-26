@@ -14,6 +14,7 @@ import {
   Sparkles,
   Server,
   Layers,
+  Clock,
 } from "lucide-react";
 import { DOWNLOAD_OPTIONS, CURRENT_VERSION } from "@/lib/constants";
 import { DownloadOption } from "@/types";
@@ -66,18 +67,26 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
           <div className="inline-flex p-1.5 bg-[#141417] border border-[#222227] rounded-[4px] font-mono text-xs gap-1.5">
             {(["Windows", "Linux", "macOS", "Docker"] as const).map((osKey) => {
               const isSelected = selectedOs === osKey;
+              const isComingSoon = osKey !== "Windows";
               return (
                 <button
                   key={osKey}
                   onClick={() => setSelectedOs(osKey)}
                   {...cursorProps()}
-                  className={`hover-pop-btn px-4 sm:px-6 py-2 rounded-[2px] font-bold transition-all uppercase ${
+                  className={`hover-pop-btn px-4 sm:px-6 py-2 rounded-[2px] font-bold transition-all uppercase relative ${
                     isSelected
-                      ? "bg-accent text-[#09090b] shadow-[2px_2px_0px_#f4f4f7]"
+                      ? isComingSoon
+                        ? "bg-[#1a1a1f] text-foreground-muted border border-[#222227] shadow-none"
+                        : "bg-accent text-[#09090b] shadow-[2px_2px_0px_#f4f4f7]"
                       : "text-foreground-muted hover:text-foreground hover:bg-[#1a1a1f]"
-                  }`}
+                  } ${isComingSoon ? "opacity-50" : ""}`}
                 >
                   {osKey}
+                  {isComingSoon && (
+                    <span className="absolute -top-1.5 -right-1.5 text-[8px] bg-[#62626b] text-[#f4f4f7] px-1 py-0.5 rounded-[2px] font-bold leading-none">
+                      SOON
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -86,6 +95,27 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
 
         {/* Main Download Card */}
         <div className="max-w-4xl mx-auto">
+          {selectedOs !== "Windows" ? (
+            <SpotlightCard showReticles className="p-12 border-[#222227] bg-[#141417] flex flex-col items-center justify-center text-center min-h-[320px]">
+              <div className="flex items-center justify-center w-16 h-16 rounded-[4px] bg-[#09090b] border border-[#222227] mb-6 mx-auto">
+                <Clock className="w-8 h-8 text-[#62626b]" />
+              </div>
+              <div className="inline-flex items-center gap-2 text-xs font-mono text-[#62626b] mb-3 px-3 py-1 bg-[#09090b] border border-[#222227] rounded-[2px]">
+                <span className="w-1.5 h-1.5 bg-[#62626b] rounded-full" />
+                <span>PLATFORM UNAVAILABLE</span>
+              </div>
+              <h3 className="font-mono font-black text-2xl sm:text-3xl text-foreground uppercase tracking-tight mb-3">
+                OmniHost for {selectedOs}
+              </h3>
+              <p className="text-[#8a8a93] font-sans text-sm max-w-md leading-relaxed mb-6">
+                The {selectedOs} build is currently in active development. We&apos;re working hard to bring full bare-metal support to this platform.
+              </p>
+              <div className="flex items-center gap-2 px-4 py-2 bg-[#09090b] border border-[#222227] rounded-[2px] font-mono text-xs text-[#62626b]">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                <span>ESTIMATED: Q3 2025 — WATCH RELEASES ON GITHUB</span>
+              </div>
+            </SpotlightCard>
+          ) : (
           <SpotlightCard showReticles className="p-8 sm:p-10 border-[#222227] bg-[#141417]">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               {/* Left Column: Direct Download Details */}
@@ -194,6 +224,7 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
               </div>
             </div>
           </SpotlightCard>
+          )}
         </div>
       </div>
     </section>

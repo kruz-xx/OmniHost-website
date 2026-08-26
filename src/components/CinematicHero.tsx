@@ -93,7 +93,7 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({
   };
 
   return (
-    <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden border-b border-[#22222a] bg-[#060608] px-4 sm:px-6 lg:px-8 py-16">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden border-b border-[#22222a] bg-[#060608] px-4 sm:px-6 lg:px-8 py-16">
       {/* Step 1: Subtle Cyberpunk Tech Grid Background */}
       <div
         className="absolute inset-0 tech-grid-bg pointer-events-none transition-opacity duration-700 z-0"

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+  <defs>
+    <!-- Violet glow for shield -->
+    <filter id="violet-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Green glow for internals -->
+    <filter id="green-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="0.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Matte dark background with rounded corners -->
+  <rect width="48" height="48" rx="8" fill="#09090C"/>
+
+  <!-- Corner reticle brackets (neon green) -->
+  <!-- Top-left -->
+  <path d="M4 9V4H9" stroke="#00ff9d" stroke-width="1.2" stroke-linecap="square"/>
+  <!-- Top-right -->
+  <path d="M44 9V4H39" stroke="#00ff9d" stroke-width="1.2" stroke-linecap="square"/>
+  <!-- Bottom-left -->
+  <path d="M4 39V44H9" stroke="#00ff9d" stroke-width="1.2" stroke-linecap="square"/>
+  <!-- Bottom-right -->
+  <path d="M44 39V44H39" stroke="#00ff9d" stroke-width="1.2" stroke-linecap="square"/>
+
+  <!-- Shield: angular cyberpunk shape with notches cut in -->
+  <path d="M24 5L37 11V22C37 29.5 31.5 35.8 24 39.5C16.5 35.8 11 29.5 11 22V11L24 5Z"
+        stroke="#bf5af2"
+        stroke-width="1.8"
+        stroke-linejoin="miter"
+        fill="#bf5af2" fill-opacity="0.06"
+        filter="url(#violet-glow)"/>
+
+  <!-- V-notch cut at top of shield -->
+  <path d="M21 8.5L24 11.5L27 8.5"
+        stroke="#bf5af2"
+        stroke-width="1.4"
+        stroke-linejoin="miter"
+        fill="none"/>
+
+  <!-- Side notch cuts -->
+  <path d="M11 19L14 21" stroke="#bf5af2" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M37 19L34 21" stroke="#bf5af2" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Server rack rows — 4 units, each with LED bar and dots -->
+  <!-- Row 1 -->
+  <rect x="16" y="17" width="16" height="3.2" rx="0.5"
+        stroke="#bf5af2" stroke-width="0.8" fill="#bf5af2" fill-opacity="0.08"
+        filter="url(#green-glow)"/>
+  <line x1="16.8" y1="18.6" x2="24.5" y2="18.6" stroke="#00ff9d" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="28.5" cy="18.6" r="1" fill="#00ff9d" filter="url(#green-glow)"/>
+  <circle cx="30.8" cy="18.6" r="0.7" fill="#00ff9d" opacity="0.6"/>
+
+  <!-- Row 2 -->
+  <rect x="16" y="21.6" width="16" height="3.2" rx="0.5"
+        stroke="#bf5af2" stroke-width="0.8" fill="#bf5af2" fill-opacity="0.08"/>
+  <line x1="16.8" y1="23.2" x2="22" y2="23.2" stroke="#00ff9d" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="28.5" cy="23.2" r="1" fill="#00ff9d" filter="url(#green-glow)"/>
+  <circle cx="30.8" cy="23.2" r="0.7" fill="#00ff9d" opacity="0.6"/>
+
+  <!-- Row 3 -->
+  <rect x="16" y="26.2" width="16" height="3.2" rx="0.5"
+        stroke="#bf5af2" stroke-width="0.8" fill="#bf5af2" fill-opacity="0.08"/>
+  <line x1="16.8" y1="27.8" x2="26" y2="27.8" stroke="#00ff9d" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="28.5" cy="27.8" r="1" fill="#00ff9d" filter="url(#green-glow)"/>
+  <circle cx="30.8" cy="27.8" r="0.7" fill="#00ff9d" opacity="0.4"/>
+
+  <!-- Shield bottom tip accent line -->
+  <line x1="22" y1="37.5" x2="26" y2="37.5" stroke="#00ff9d" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+</svg>
